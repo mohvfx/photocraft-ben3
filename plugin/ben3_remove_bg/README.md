@@ -22,7 +22,7 @@ layer per run.
 
 - `ben3.onnx` — 456 MiB, fp32, opset 17, single file (no external data).
 - SHA-256: `96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897`
-- Download: https://huggingface.co/mohvfx/ben3-onnx/resolve/main/ben3.onnx
+- Download: https://huggingface.co/mohvfx/ben3-onnx/resolve/d2e61d34b92b33fbe9272a3eb5742a49f95c81d0/ben3.onnx
 
 The download button in Plugin Manager fetches the file into `plugins/ben3_remove_bg/models/` and
 verifies the SHA-256 above. You can also place `ben3.onnx` there manually.
@@ -89,7 +89,7 @@ beyond the published licenses has been granted.
 
 - `ben3.onnx` — 456 МиБ, fp32, opset 17, один файл (без внешних данных).
 - SHA-256: `96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897`
-- Скачать: https://huggingface.co/mohvfx/ben3-onnx/resolve/main/ben3.onnx
+- Скачать: https://huggingface.co/mohvfx/ben3-onnx/resolve/d2e61d34b92b33fbe9272a3eb5742a49f95c81d0/ben3.onnx
 
 Кнопка загрузки в менеджере плагинов сохраняет файл в `plugins/ben3_remove_bg/models/` и
 проверяет SHA-256. Файл `ben3.onnx` можно также положить туда вручную.

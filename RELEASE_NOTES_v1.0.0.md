@@ -24,7 +24,7 @@
 - Size: 477779410 bytes (455.6 MiB)
 - SHA-256: `96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897`
 - Format: ONNX IR 8, opset 17, fp32, single file, no external data
-- Download: https://github.com/mohvfx/photocraft-ben3/releases/download/v1.0.0/ben3.onnx
+- Download: https://huggingface.co/mohvfx/ben3-onnx/resolve/d2e61d34b92b33fbe9272a3eb5742a49f95c81d0/ben3.onnx
 
 ## Attribution and license
 

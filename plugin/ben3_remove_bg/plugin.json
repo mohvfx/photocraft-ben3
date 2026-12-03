@@ -21,7 +21,7 @@
       "name": "ben3.onnx",
       "required": true,
       "size_mb": 456,
-      "url": "https://huggingface.co/mohvfx/ben3-onnx/resolve/main/ben3.onnx",
+      "url": "https://huggingface.co/mohvfx/ben3-onnx/resolve/d2e61d34b92b33fbe9272a3eb5742a49f95c81d0/ben3.onnx",
       "sha256": "96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897"
     }
   ],

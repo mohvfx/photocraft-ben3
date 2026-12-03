@@ -30,7 +30,7 @@ Two sub-actions:
 
 The model is distributed exclusively via Hugging Face: https://huggingface.co/mohvfx/ben3-onnx
 The Companion plugin downloader fetches and verifies the model from the official Hugging Face source:
-https://huggingface.co/mohvfx/ben3-onnx/resolve/main/ben3.onnx
+https://huggingface.co/mohvfx/ben3-onnx/resolve/d2e61d34b92b33fbe9272a3eb5742a49f95c81d0/ben3.onnx
 
 Hugging Face is the only authoritative model source. No model binaries are hosted in this repository.
 
