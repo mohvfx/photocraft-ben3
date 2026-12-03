@@ -15,9 +15,8 @@ The active layer is resized to 1024×1024, normalized to 0–1, and passed throu
 graph that outputs a soft alpha mask. The mask is resized back to the document and applied as an
 alpha cutout (or loaded as a layer mask). Batch size is dynamic; inference processes one layer per run.
 
-Ce plugin ne fonctionne pas avec le PhotoCraft Companion d'origine (v2.2.6 standard). Vous devez impérativement utiliser le Companion modifié qui inclut le support de AiTask::FaceRestoration.
-
-    Dépôt du Companion modifié : https://github.com/mohvfx/photocraft-companion-ai-plugins
+Ce plugin ne fonctionne pas avec le PhotoCraft Companion d'origine (v2.2.6 standard). Vous devez impérativement utiliser le Companion 
+https://github.com/mohvfx/photocraft-companion-ai-plugins
 ## Model Weights
 
 - File: `ben3.onnx`
