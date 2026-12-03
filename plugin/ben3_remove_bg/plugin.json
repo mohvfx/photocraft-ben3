@@ -1,0 +1,105 @@
+{
+  "id": "ai.photocraft.plugins.ben3_remove_bg",
+  "name": "BEN3 Background Removal",
+  "version": "1.0.0",
+  "description": "Neural background removal with the BEN3 segmentation model at 1024 px. Runs locally on ONNX Runtime. Built with DINOv3; see NOTICE.md and LICENSE-DINOv3.md.",
+  "author": "PhotoCraft Community",
+  "plugin_type": "native_ai",
+  "action_id": "plugin:ben3_remove_bg",
+  "icon": "icon.svg",
+  "input": "active_layer",
+  "output_mode": "new_layer",
+  "ai": {
+    "task": "segmentation_mask",
+    "input_size": 1024,
+    "normalize": "zero_to_one",
+    "output_type": "alpha_cutout"
+  },
+  "models": [
+    {
+      "role": "background_removal",
+      "name": "ben3.onnx",
+      "required": true,
+      "size_mb": 456,
+      "url": "https://github.com/mohvfx/photocraft-ben3/releases/download/v1.0.0/ben3.onnx",
+      "sha256": "96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897"
+    }
+  ],
+  "sub_actions": [
+    {
+      "id": "cutout",
+      "name": "Remove Background (Cutout)",
+      "icon": "icon.svg",
+      "post_commands": [
+        {
+          "command": "layer.setProps",
+          "params": {
+            "layer": "$source_layer",
+            "visible": false
+          },
+          "description": "Hide source layer to avoid visual duplicate"
+        }
+      ],
+      "locales": {
+        "fr": {
+          "name": "Supprimer l'arrière-plan (Détourage)"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "name": "Create Layer Mask",
+      "icon": "icon_mask.svg",
+      "post_commands": [
+        {
+          "command": "select.loadSelection",
+          "params": {
+            "channel": "transparency",
+            "layer": "$result_layer"
+          },
+          "description": "Load alpha channel of AI result into active selection"
+        },
+        {
+          "command": "layer.delete",
+          "params": {
+            "layer": "$result_layer"
+          },
+          "description": "Clean up temporary AI result layer"
+        },
+        {
+          "command": "layer.select",
+          "params": {
+            "layer": "$source_layer"
+          },
+          "description": "Guarantee source layer is active before mask generation"
+        },
+        {
+          "command": "layer.layerMask.revealSelection",
+          "params": {
+            "layer": "$source_layer"
+          },
+          "description": "Apply non-destructive layer mask on original source layer"
+        },
+        {
+          "command": "select.deselect",
+          "ignore_errors": true,
+          "params": {},
+          "description": "Clear active selection marching ants"
+        }
+      ],
+      "locales": {
+        "fr": {
+          "name": "Créer un masque de fusion"
+        }
+      }
+    }
+  ],
+  "name_ru": "Удаление фона BEN3",
+  "description_ru": "Нейросетевое удаление фона с моделью сегментации BEN3 в разрешении 1024 px. Работает локально через ONNX Runtime.",
+  "locales": {
+    "fr": {
+      "name": "Suppression d'arrière-plan BEN3",
+      "description": "Détourage neuronal avec le modèle de segmentation BEN3 en 1024 px, exécuté localement via ONNX Runtime."
+    }
+  }
+}
