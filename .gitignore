@@ -1,0 +1,35 @@
+# Python virtual environment
+.venv/
+
+# Model artifacts (hosted on Hugging Face)
+*.onnx
+*.pth
+*.pcpl
+*.safetensors
+*.bin
+*.pt
+
+# Conversion outputs
+ben3.export.json
+
+# Staging directories
+ben3-onnx-hf/
+photocraft-benen3-model/
+
+# Report/audit files (local working documents)
+*_REPORT.md
+*_AUDIT.md
+*_PLAN.md
+*_CHECKLIST.md
+PHASE_*.md
+RECOVERY_PLAN.md
+README_COMBINED.md
+REPORT.md
+UPSTREAM_*.md
+INTEGRATION_*.md
+PUBLICATION_DECISION.md
+FINAL_COMPLIANCE_REPORT.md
+
+# OS files
+.DS_Store
+Thumbs.db

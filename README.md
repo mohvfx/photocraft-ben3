@@ -1,4 +1,6 @@
-# BEN3 Background Removal
+# BEN3 Background Removal — Official PhotoCraft Plugin
+
+This is the official PhotoCraft BEN3 background removal plugin repository.
 
 Local, high-resolution neural background removal for PhotoCraft, powered by the BEN3 segmentation model.
 
@@ -19,14 +21,20 @@ Two sub-actions:
 - **Create Layer Mask** - loads the alpha channel into a selection and applies a non-destructive
   layer mask on the original source layer.
 
-## Release assets and model
+## Model
 
 - Model: `ben3.onnx`
 - Format: ONNX IR 8, opset 17, fp32, single file, 1024x1024 input.
 - SHA-256: `96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897`
 - Download size: 477,779,410 bytes (455.6 MiB)
 
-The weights are published as release assets so the Companion plugin downloader can fetch and verify them. See the release notes for I/O contract, verification numbers and performance.
+The model is distributed exclusively via Hugging Face: https://huggingface.co/mohvfx/ben3-onnx
+The Companion plugin downloader fetches and verifies the model from the official Hugging Face source:
+https://huggingface.co/mohvfx/ben3-onnx/resolve/main/ben3.onnx
+
+Hugging Face is the only authoritative model source. No model binaries are hosted in this repository.
+
+See the release notes for I/O contract, verification numbers and performance.
 
 ## PhotoCraft Companion compatibility
 
@@ -68,6 +76,7 @@ conditions are implemented and documented in `NOTICE.md` and `LICENSE-DINOv3.md`
 
 ## Links
 
+- [Hugging Face model repository](https://huggingface.co/mohvfx/ben3-onnx)
 - [GitHub release v1.0.0](https://github.com/mohvfx/photocraft-ben3/releases/tag/v1.0.0)
 - [Release notes](RELEASE_NOTES_v1.0.0.md)
 - [Plugin documentation](plugin/ben3_remove_bg/README.md)
