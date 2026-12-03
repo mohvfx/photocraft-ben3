@@ -19,39 +19,27 @@ Two sub-actions:
 - **Create Layer Mask** - loads the alpha channel into a selection and applies a non-destructive
   layer mask on the original source layer.
 
+## Release assets and model
+
+- Model: `ben3.onnx`
+- Format: ONNX IR 8, opset 17, fp32, single file, 1024x1024 input.
+- SHA-256: `96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897`
+- Download size: 477,779,410 bytes (455.6 MiB)
+
+The weights are published as release assets so the Companion plugin downloader can fetch and verify them. See the release notes for I/O contract, verification numbers and performance.
+
 ## PhotoCraft Companion compatibility
 
 - PhotoCraft Companion 2.2.6 or newer (`native_ai` plugin support).
 - `onnxruntime.dll` as shipped with the Companion.
 - DirectML is used automatically when available; the engine falls back to CPU if a run fails.
 
-## Model
-
-- File: `ben3.onnx`
-- Size: 477,779,410 bytes (455.6 MiB)
-- SHA-256: `96a68785f07b4122ff4d2c3d6d638386f7db4cd175420c1a4df6454778bf3897`
-- Format: ONNX IR 8, opset 17, fp32, single file, no external data
-- Download: <https://github.com/mohvfx/photocraft-ben3/releases/download/v1.0.0/ben3.onnx>
-
-The download button in the Plugin Manager fetches the file into `plugins/ben3_remove_bg/models/` and
-verifies the SHA-256 above; the file can also be placed there manually.
-
-## Installation
-
-- Install the plugin through the PhotoCraft Companion plugin manager, or
-- Download the `ben3_remove_bg.pcpl` package from the
-  [v1.0.0 release](https://github.com/mohvfx/photocraft-ben3/releases/tag/v1.0.0) and install it via
-  the Companion plugin package installer.
-
-See the [v1.0.0 release](https://github.com/mohvfx/photocraft-ben3/releases/tag/v1.0.0) for assets
-and the [release notes](RELEASE_NOTES_v1.0.0.md).
-
 ## License and attribution
 
-- BEN3: <https://github.com/PramaLLC/BEN3> - Hugging Face: <https://huggingface.co/PramaLLC/BEN3>
+- BEN3: https://github.com/PramaLLC/BEN3 - Hugging Face: https://huggingface.co/PramaLLC/BEN3
 - **Built with DINOv3**.
-- DINOv3 License: [`LICENSE-DINOv3.md`](LICENSE-DINOv3.md)
-- Notice: [`NOTICE.md`](NOTICE.md)
+- DINOv3 License: `LICENSE-DINOv3.md`
+- Notice: `NOTICE.md`
 
 The BEN3 implementation and the publicly released hypothesis generator are identified as
 MIT-licensed, subject to applicable third-party licensing terms.
@@ -60,11 +48,15 @@ This plugin uses a converted ONNX representation of the publicly released BEN3 c
 conversion preserves the validated architecture and weights, and the model is distributed separately
 from the plugin package.
 
-Redistribution conditions described in [`NOTICE.md`](NOTICE.md) and the DINOv3 license apply; no
-permission beyond the published licenses has been granted. The DINOv3 encoder weights remain subject
-to the DINOv3 license and the applicable export-control and trade restrictions.
+Redistribution conditions described in `NOTICE.md` and the DINOv3 license apply; no permission
+beyond the published licenses has been granted. The DINOv3 encoder weights remain subject to the
+DINOv3 license and the applicable export-control and trade restrictions.
 
-Public redistribution of the model is approved with conditions (`APPROVED WITH CONDITIONS`).
+## License status
+
+BEN3 code is MIT. The encoder weights derive from DINOv3 and remain subject to their upstream terms.
+Public redistribution of the model is approved with conditions (`APPROVED WITH CONDITIONS`); the
+conditions are implemented and documented in `NOTICE.md` and `LICENSE-DINOv3.md`.
 
 ## Known limitations
 
