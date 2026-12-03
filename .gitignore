@@ -30,6 +30,10 @@ INTEGRATION_*.md
 PUBLICATION_DECISION.md
 FINAL_COMPLIANCE_REPORT.md
 
+# Python temporary files
+__pycache__/
+*.py[cod]
+
 # OS files
 .DS_Store
 Thumbs.db
